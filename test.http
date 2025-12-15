@@ -1,0 +1,130 @@
+### ------------------------------------------------
+### odata/v4/inventory - Products
+### ------------------------------------------------
+
+### Get all products
+GET http://localhost:4004/odata/v4/inventory/Products
+Accept: application/json
+
+
+### Create a product
+POST http://localhost:4004/odata/v4/inventory/Products
+Content-Type: application/json
+
+{
+  "ID": "11111111-1111-1111-1111-111111111113",
+  "name": "Laptop",
+  "category": "Electronics",
+  "price": 35599.99,
+  "stock": 50
+}
+
+
+### Get single product by ID
+GET http://localhost:4004/odata/v4/inventory/Products(ID=11111111-1111-1111-1111-111111111111)
+Accept: application/json
+
+
+### Update product stock
+PATCH http://localhost:4004/odata/v4/inventory/Products(ID=11111111-1111-1111-1111-111111111111)
+Content-Type: application/json
+
+{
+  "stock": 70
+}
+
+
+### Delete product
+DELETE http://localhost:4004/odata/v4/inventory/Products(ID=11111111-1111-1111-1111-111111111111)
+
+
+
+### ------------------------------------------------
+### odata/v4/inventory - Suppliers
+### ------------------------------------------------
+
+### Get all suppliers
+GET http://localhost:4004/odata/v4/inventory/Suppliers
+Accept: application/json
+
+
+### Create supplier
+POST http://localhost:4004/odata/v4/inventory/Suppliers
+Content-Type: application/json
+
+{
+  "ID": "22222222-2222-2222-2222-222222222222",
+  "name": "ABC Traders",
+  "contactName": "Ravi Kumar",
+  "city": "Chennai",
+  "country": "India",
+  "phone": "+91-9876543210"
+}
+
+
+### Get supplier by ID
+GET http://localhost:4004/odata/v4/inventory/Suppliers(ID=22222222-2222-2222-2222-222222222222)
+Accept: application/json
+
+
+
+### ------------------------------------------------
+### odata/v4/inventory - StockMovements
+### ------------------------------------------------
+
+### Get all stock movements
+GET http://localhost:4004/odata/v4/inventory/StockMovements
+Accept: application/json
+
+
+### Create stock IN movement
+POST http://localhost:4004/odata/v4/inventory/StockMovements
+Content-Type: application/json
+
+{
+  "ID": "33333333-3333-3333-3333-333333333333",
+  "movementType": "IN",
+  "quantity": 20,
+  "movementAt": "2025-12-15T10:30:00Z",
+  "product_ID": "11111111-1111-1111-1111-111111111111"
+}
+
+
+### Create stock OUT movement
+POST http://localhost:4004/odata/v4/inventory/StockMovements
+Content-Type: application/json
+
+{
+  "ID": "44444444-4444-4444-4444-444444444444",
+  "movementType": "OUT",
+  "quantity": 5,
+  "movementAt": "2025-12-15T12:00:00Z",
+  "product_ID": "11111111-1111-1111-1111-111111111111"
+}
+
+### Action fetch supplier
+POST http://localhost:4004/odata/v4/inventory/fetchSupplier
+Content-Type: application/json
+
+{
+  "productID": "11111111-1111-1111-1111-111111111113",
+  "supplierID": "4"
+}
+
+### Action Add Stock
+POST http://localhost:4004/odata/v4/inventory/addStock
+Content-Type: application/json
+
+{
+  "productID": "11111111-1111-1111-1111-111111111113",
+  "quantity": 10
+}
+
+### Action Remove Stock
+POST http://localhost:4004/odata/v4/inventory/removeStock
+Content-Type: application/json
+
+{
+  "productID": "11111111-1111-1111-1111-111111111113",
+  "quantity": 3
+}
